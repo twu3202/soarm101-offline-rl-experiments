@@ -1,0 +1,76 @@
+# =========================================================================
+# Excludes everything except the RL experiment code + plots + small artifacts.
+# Designed to keep the repo focused on the "offline RL on SmolVLA" experiments.
+# =========================================================================
+
+# --- Big trained weights (reproducible from code given the public dataset) ---
+**/*.pt
+**/*.safetensors
+**/*.ckpt
+**/*.bin
+
+# --- Regenerable datasets / features ---
+**/relabeled_state_v*/scores_per_episode/
+**/transitions*.npz
+**/base_actions.npz
+**/vision_features.npz
+**/episodes_meta.npz
+
+# --- SmolVLA training output (203 GB, completely external to RL exp) ---
+outputs/
+
+# --- External repos / vendored deps ---
+lerobot-sim2real/
+menagerie/
+cuda_workaround/
+
+# --- Big install binaries / logs ---
+vs_buildtools.exe
+*.log
+
+# --- Python / build artifacts ---
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# --- Editor / OS junk ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Validation grid images (we keep plots/ but skip the per-episode JPGs) ---
+**/validate_v1/
+**/validate_qwen_v1/
+
+# --- All training runs (ckpts already excluded by *.pt but also .json args etc) ---
+**/runs/
+
+# --- All real-arm eval recordings (90MB+ MP4s each) ---
+**/real_arm_eval/
+
+# --- Video files in general ---
+**/*.mp4
+**/*.avi
+**/*.mov
+
+# --- Specific non-RL utility scripts at root we don't want to publish ---
+probe_cameras.py
+read_raw_positions.py
+download_community_datasets.py
+offline_inference_sanity.py
+plot_training.py
+find_best_checkpoint.py
+test_so100_sim.py
+rescue_record.py
+mplib_install_full.log
+wsl_*.sh
+wsl_*.log
+OVERNIGHT_STATUS.md
+PRETRAIN_DATA_STRATEGY.md
+MUJOCO_EXPERIMENT_PLAN.md
+eval_inference.ps1
