@@ -24,8 +24,11 @@ If you're considering "use my demos to bootstrap offline RL," read the
 - **Task**: "Hand me the blue napkin" (handoff a tissue pack from table to human hand)
 - **Production policy**: SmolVLA v2 (SmolVLM-2-500M backbone + flow-matching action expert),
   trained on 101 demos × 13.4s @ 30fps, 160k steps. Achieves **80%+ real-arm success**.
+  Published: [`Twu31/smolvla-so101-blue-napkin-160k`](https://huggingface.co/Twu31/smolvla-so101-blue-napkin-160k)
+  (earlier checkpoint: [`-50k`](https://huggingface.co/Twu31/smolvla-so101-blue-napkin-50k))
 - **Dataset**: [`Twu31/so101_hand_blue_napkin`](https://huggingface.co/datasets/Twu31/so101_hand_blue_napkin)
   — 101 demonstrations recorded via teleoperation, 6D joint state + 2 RGB cameras (front + wrist)
+- **Real-arm eval rollouts**: [`Twu31/so101_hand_blue_napkin_eval_rollouts`](https://huggingface.co/datasets/Twu31/so101_hand_blue_napkin_eval_rollouts)
 
 The question we tried to answer: **can offline RL on these 101 demos push success rate higher
 than what pure IL achieved?**
@@ -168,6 +171,22 @@ rl/                         Earlier abandoned attempt: Residual SAC + RLPD in si
 4. **More demos**: 500+ vs current 101. Pure IL with more data probably beats any offline RL.
 5. **Closed-loop sim fine-tuning**: build a sim that matches the real arm well enough to do
    in-loop RL fine-tuning of SmolVLA.
+
+## What happened next
+
+A follow-up project — **[twu3202/soarm101-vla](https://github.com/twu3202/soarm101-vla)** — took the
+lessons above to a harder task (multi-cube sorting) with a bigger VLA (π0.5 + LoRA) and a much
+smaller demo budget (10 demos). Two of the "didn't try" items above got tested there:
+
+- **Action smoothing at inference (#3)** — real: an EMA on the arm joints (gripper left crisp)
+  visibly reduced jitter and was part of the best-performing config.
+- **More demos (#4)** — confirmed from the other direction: **10 demos got ~20% real-arm success**
+  at best, versus 80%+ from the 101 demos here. Demo count, not algorithm cleverness, was the
+  binding constraint.
+
+It also reproduced the core lesson of this repo in a new form: the checkpoint with the **lowest
+offline error generalised worst** on the real arm — it had become measurably less sensitive to its
+cameras, and failed completely, while a less-converged checkpoint worked. Same trap, new disguise.
 
 ## Acknowledgements
 
